@@ -266,7 +266,8 @@
 
   /* Hero visual: the app's own setup card — the mode, its badges and what
      each device does — around a real dual-angle replay: one swing filmed
-     with MultiSwing, side by side and synced on impact as the app shows it. */
+     with MultiSwing in the three-device mode, two phones recording and an
+     iPad on the ground replaying, side by side and synced on impact. */
   .radar-card {
     border: 1.5px solid var(--neon);
     border-radius: 16px;
@@ -307,7 +308,7 @@
   }
   .radar-legend li {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 142px 1fr;
     align-items: center;
     gap: 10px;
   }
@@ -759,8 +760,8 @@
 
       <div class="radar-card">
         <div class="radar-head">
-          <b>Two Devices | Dual-Angle</b>
-          <span>1 record · 1 record &amp; replay</span>
+          <b>Three Devices | Dual-Angle</b>
+          <span>2 record · 1 replays</span>
         </div>
         <div class="hero-video">
           <video id="heroReplay" autoplay muted loop playsinline preload="auto"
@@ -773,7 +774,8 @@
         </div>
         <ul class="radar-legend">
           <li><span class="tag">DTL</span>Records</li>
-          <li><span class="tag">Face On <svg class="loop" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="6.5" fill="#38BDF8"/><g transform="scale(0.7)"><path d="M4.8 0A4.8 4.8 0 1 1 2.4 -4.16" fill="none" stroke="#0A140E" stroke-width="1.9" stroke-linecap="round"/><path d="M4.42 -2.99L0.74 -3.13L2.45 -6.1Z" fill="#0A140E"/></g></svg></span>Records and replays both angles</li>
+          <li><span class="tag">Face On</span>Records</li>
+          <li><span class="tag">Replay Display <svg class="loop" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="6.5" fill="#38BDF8"/><g transform="scale(0.7)"><path d="M4.8 0A4.8 4.8 0 1 1 2.4 -4.16" fill="none" stroke="#0A140E" stroke-width="1.9" stroke-linecap="round"/><path d="M4.42 -2.99L0.74 -3.13L2.45 -6.1Z" fill="#0A140E"/></g></svg></span>Plays both angles back, on the ground in front of you</li>
         </ul>
         <div class="radar-foot">
           <span><i class="sync-dot"></i>Synced on impact</span>
