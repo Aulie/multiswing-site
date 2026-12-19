@@ -6,7 +6,7 @@
 <meta name="apple-itunes-app" content="app-id=6816972456">
 
 <title>MultiSwing &mdash; Golf Swing Camera for iPhone &amp; iPad</title>
-<meta name="description" content="Film your golf swing with the iPhone or iPad you already own, or from two angles at once with a second. Every swing replays automatically in slow motion, and MultiSwing names the fault worth working on.">
+<meta name="description" content="Free golf swing camera for iPhone and iPad. Film one angle or two: every swing replays automatically in slow motion, with the fault worth fixing.">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="MultiSwing &mdash; Golf Swing Camera">
@@ -77,7 +77,7 @@
     padding-inline: 20px;
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, .hero-title {
     color: #FFFFFF;
     font-family: var(--display);
     font-weight: 700;
@@ -159,11 +159,14 @@
     gap: 52px;
     align-items: center;
   }
-  .hero h1 {
+  /* The H1 is the eyebrow line, so the page's main heading carries the
+     search phrase; the slogan below it is styled as the headline. */
+  .hero h1.eyebrow { font-weight: inherit; line-height: inherit; text-wrap: wrap; }
+  .hero .hero-title {
     font-size: clamp(38px, 6.4vw, 66px);
     margin-block: 18px 20px;
   }
-  .hero h1 em {
+  .hero .hero-title em {
     font-style: normal;
     color: var(--neon);
   }
@@ -690,8 +693,8 @@
   <section class="hero">
     <div class="shell hero-grid">
       <div>
-        <p class="eyebrow">Golf swing replay · one angle or two · iPhone &amp; iPad</p>
-        <h1>Hit a ball. Watch the replay. <em>Know what to fix.</em></h1>
+        <h1 class="eyebrow">Golf swing camera · one angle or two · iPhone &amp; iPad</h1>
+        <p class="hero-title">Hit a ball. Watch the replay. <em>Know what to fix.</em></p>
         <p class="hero-lead">
           MultiSwing replays every golf swing by itself, seconds after you hit it —
           one angle or two, side by side and in sync — then reads your body through
