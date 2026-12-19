@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6816972456">
 
 <title>MultiSwing &mdash; Golf Swing Camera for iPhone &amp; iPad</title>
 <meta name="description" content="Film your golf swing with the iPhone or iPad you already own, or from two angles at once with a second. Every swing replays automatically in slow motion, and MultiSwing names the fault worth working on.">
@@ -27,7 +28,8 @@
 <!-- og.png is generated, not designed — the logo, the name and one line of
      copy on the site's own background, rendered from tools/icon/og.html by
      tools/icon/build.sh. Replace it if the app ever earns a real launch graphic.
-     TODO: swap the two hero buttons to the App Store link when it exists. -->
+     app-store-badge.svg is Apple's own artwork (developer.apple.com marketing
+     guidelines): use it as is, never redrawn or recoloured. -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,56 +207,13 @@
     margin-top: 14px;
   }
 
-  /* ---------- waitlist ---------- */
-  .waitlist-wrap { max-width: 480px; margin-top: 18px; }
-  .waitlist { display: flex; gap: 10px; }
-  .waitlist input[type="email"] {
-    flex: 1;
-    min-width: 0;
-    height: 52px;
-    padding: 0 16px;
-    background: #122419;
-    border: 1px solid #2A4835;
-    border-radius: 12px;
-    color: #FFFFFF;
-    font: inherit;
-    font-size: 16px;            /* 16 px or iOS Safari zooms on focus */
-  }
-  .waitlist input[type="email"]::placeholder { color: rgba(226, 232, 240, 0.85); opacity: 1; }
-  .waitlist input[type="email"]:focus {
-    outline: none;
-    border-color: #A3E635;
-    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18);
-  }
-  .waitlist button {
-    flex: none;
-    height: 52px;
-    padding: 0 22px;
-    border: 0;
-    border-radius: 12px;
-    background: #A3E635;
-    color: #0A140E;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .waitlist button:hover { background: #BEF264; }
-  .waitlist button:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
-  .waitlist button:disabled { opacity: 0.7; cursor: progress; }
-  .waitlist-msg { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .waitlist-msg:empty { display: none; }
-  .waitlist-msg.done { color: var(--neon); font-weight: 600; }
-  .waitlist-msg.done::before { content: "✓ "; }
-  .waitlist-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
-  .waitlist-note a { color: inherit; }
-  .waitlist-msg.done + .waitlist-note { display: none; }
-  @media (max-width: 560px) {
-    .waitlist { flex-direction: column; }
-    /* flex: 1 in a column squashes the field to nothing; let height rule. */
-    .waitlist input[type="email"] { flex: none; }
-    .waitlist button { width: 100%; }
-  }
+  /* ---------- App Store badge ---------- */
+  /* Apple's artwork at no less than its 40 px minimum height, with clear
+     space around it as the guidelines ask; nothing drawn over or around it. */
+  .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
+  .store-badge img { display: block; height: 48px; width: auto; }
+  .store-badge:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; }
+
   .sr-only, .hp {
     position: absolute;
     width: 1px;
@@ -665,8 +624,7 @@
   }
   .closing h2 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 14px; }
   .closing p { color: var(--muted); max-width: 46ch; margin-inline: auto; }
-  .closing .waitlist-wrap { margin: 28px auto 0; }
-  .closing .waitlist-msg, .closing .waitlist-note { text-align: center; }
+  .closing .store-badge { margin-top: 28px; }
 
   footer {
     border-top: 1px solid var(--line-soft);
@@ -773,25 +731,12 @@
           </li>
         </ul>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#how">
-            See how it works
+          <a class="store-badge" href="https://apps.apple.com/app/multiswing-golf-swing-camera/id6816972456">
+            <img src="app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
           </a>
-          <a class="btn btn-ghost" href="#setups">Four setups</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <p class="cta-note">Coming to the App Store · iOS 26 or later</p>
-        <div class="waitlist-wrap">
-          <form class="waitlist" method="post">
-            <label class="sr-only" for="wl-hero">Email address</label>
-            <input id="wl-hero" type="email" name="email" placeholder="Enter your email"
-                   autocomplete="email" required>
-            <input type="hidden" name="_subject" value="MultiSwing waitlist signup">
-            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit">Get Early Access</button>
-          </form>
-          <p class="waitlist-msg" role="status" aria-live="polite"></p>
-          <p class="waitlist-note">One email when MultiSwing launches, nothing else.
-            <a href="privacy.html#waitlist">Privacy</a></p>
-        </div>
+        <p class="cta-note">Free on the App Store · iPhone &amp; iPad · iOS 26 or later</p>
       </div>
 
       <div class="radar-card">
@@ -1078,6 +1023,10 @@
              A third gives you both angles plus a screen to watch them on.</p>
         </div>
         <div>
+          <h3>What does MultiSwing cost?</h3>
+          <p>Nothing to download. The free version has every feature, one angle or two, auto replay and swing analysis, for 10 swings a week, with the last 7 days kept in your library and a small watermark on shared videos. MultiSwing Pro removes all three, monthly or yearly, at the price the App Store shows in your country. Cancel any time in your Apple Account settings.</p>
+        </div>
+        <div>
           <h3>Down the line or face on — which should I film?</h3>
           <p>It depends what you are chasing. Sway, spine tilt and hand position at the top
              read face on. Early extension and the path of your hands through the downswing
@@ -1108,9 +1057,8 @@
         </div>
       </div>
 
-      <!-- No "offers" block until the price is settled: an unpriced app is
-           simply absent from the rich result, whereas a wrong price is a
-           number Google may show to people. -->
+      <!-- The offer is the free download only: Pro's price differs by
+           country, and a wrong number is one Google may show to people. -->
       <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1119,6 +1067,8 @@
         "applicationCategory": "SportsApplication",
         "operatingSystem": "iOS 26.0 or later",
         "url": "https://multiswinggolf.com/",
+        "installUrl": "https://apps.apple.com/app/multiswing-golf-swing-camera/id6816972456",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "Record a golf swing from one angle, or two at once, with iPhones and iPads you already own. Every swing replays automatically in slow motion, side by side and synced on impact, and on-device analysis names the flaw worth working on.",
         "image": "https://multiswinggolf.com/og.png",
         "featureList": [
@@ -1159,6 +1109,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. One device records and replays on its own, filming whichever angle you want. A second gives you either a dedicated replay screen or a second angle. A third gives you both angles plus a screen to watch them on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does MultiSwing cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing to download. The free version has every feature, one angle or two, auto replay and swing analysis, for 10 swings a week, with the last 7 days kept in your library and a small watermark on shared videos. MultiSwing Pro removes all three, monthly or yearly, at the price the App Store shows in your country. Cancel any time in your Apple Account settings."
       }
     },
     {
@@ -1210,22 +1168,13 @@
   <section>
     <div class="shell">
       <div class="closing">
-        <p class="eyebrow">Early access</p>
-        <h2>Coming soon to the App Store.</h2>
-        <p>MultiSwing is in final testing now, for iPhone and iPad.</p>
-        <div class="waitlist-wrap">
-          <form class="waitlist" method="post">
-            <label class="sr-only" for="wl-close">Email address</label>
-            <input id="wl-close" type="email" name="email" placeholder="Enter your email"
-                   autocomplete="email" required>
-            <input type="hidden" name="_subject" value="MultiSwing waitlist signup">
-            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit">Get Early Access</button>
-          </form>
-          <p class="waitlist-msg" role="status" aria-live="polite"></p>
-          <p class="waitlist-note">One email when MultiSwing launches, nothing else.
-            <a href="privacy.html#waitlist">Privacy</a></p>
-        </div>
+        <p class="eyebrow">Out now</p>
+        <h2>Free on the App Store.</h2>
+        <p>For iPhone and iPad. Ten swings a week free, with every feature;
+           MultiSwing Pro removes the limit.</p>
+        <a class="store-badge" href="https://apps.apple.com/app/multiswing-golf-swing-camera/id6816972456">
+            <img src="app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
+          </a>
       </div>
     </div>
   </section>
@@ -1247,62 +1196,6 @@
 <script>
 (function () {
   "use strict";
-
-  /* ---------- waitlist ---------- */
-
-  /* Each signup arrives as an email to the support inbox, relayed by
-     FormSubmit — no account, no list to run. The address has to be activated
-     once: the first submission sends a confirmation link to that inbox, and
-     until it is clicked FormSubmit answers success: "false" and delivers
-     nothing. Clear this to switch the form back to a "sign-ups open shortly"
-     message. */
-  var WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/support@multiswinggolf.com";
-
-  function waitlist(form) {
-    var msg = form.parentNode.querySelector(".waitlist-msg");
-    var button = form.querySelector("button");
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      // Only a bot fills in the hidden field.
-      if (form.elements._honey.value) { return; }
-
-      if (!WAITLIST_ENDPOINT) {
-        msg.className = "waitlist-msg";
-        msg.textContent = "Sign-ups open shortly. Until then, email support@multiswinggolf.com " +
-                          "and we'll tell you on launch day.";
-        return;
-      }
-
-      var label = button.textContent;
-      button.disabled = true;
-      button.textContent = "Joining…";
-      msg.textContent = "";
-
-      fetch(WAITLIST_ENDPOINT, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form)
-      }).then(function (response) {
-        if (!response.ok) { throw new Error(String(response.status)); }
-        return response.json();
-      }).then(function (reply) {
-        // FormSubmit sends success as the string "true" or "false".
-        if (String(reply.success) !== "true") { throw new Error(reply.message); }
-        form.hidden = true;
-        msg.className = "waitlist-msg done";
-        msg.textContent = "You're on the list! We'll notify you on launch day.";
-      }).catch(function () {
-        button.disabled = false;
-        button.textContent = label;
-        msg.className = "waitlist-msg";
-        msg.textContent = "That didn't go through. Please try again in a moment.";
-      });
-    });
-  }
-
-  var forms = document.querySelectorAll(".waitlist");
-  for (var f = 0; f < forms.length; f++) { waitlist(forms[f]); }
 
   /* ---------- setup plans ---------- */
 
