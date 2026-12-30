@@ -429,9 +429,10 @@
     background: var(--ground-2);
     border: 1px solid var(--line-soft);
     border-radius: 10px;
-    padding: 6px;
+    display: block;
+    width: 100%;
+    height: auto;
   }
-  .plan svg { display: block; width: 100%; height: auto; }
   .plan-cap {
     font-family: var(--mono);
     font-size: 11px;
@@ -779,41 +780,45 @@
              tells every device the job it has.</p>
         </div>
         <figure class="shot-phone">
-          <img src="screens/start-screen.jpg" width="600" height="1222" loading="lazy"
-               alt="MultiSwing's start screen on an iPhone: the four setups as cards, One Device selected with its plan view and a Start Recording button.">
+          <img src="screens/start-screen.jpg" width="600" height="1259" loading="lazy"
+               alt="MultiSwing's start screen on an iPhone: the four setups as cards, One Device selected with a 3D picture of where the phone stands and a Start Recording button.">
         </figure>
       </div>
       <!-- Static markup on purpose. These four cards were built by JavaScript,
            which left the most keyword-dense copy on the page out of the HTML
-           entirely, invisible to any crawler that does not run scripts. Only
-           the plan diagrams are drawn by script now. -->
+           entirely, invisible to any crawler that does not run scripts. The
+           pictures are the app's own, cropped from its start screen. -->
       <div class="modes" id="modes">
         <article class="mode">
           <div class="mode-top"><h3>One Device &middot; Single-Angle</h3>
             <span class="mode-tag">Records &amp; replays</span></div>
           <p>Record and replay on the same device. Film down the line or face on — either angle works, so point it at whichever half of the swing you are working on today. Nothing to pair.</p>
-          <div class="plan"></div>
+          <img class="plan" src="screens/setup-one-device.jpg" width="1006" height="680" loading="lazy"
+               alt="A golfer in 3D with one phone on a tripod about 3 m behind the swing, in line with the feet: it records down the line and shows the replay.">
           <div class="plan-cap">One angle, your choice &middot; records and replays</div>
         </article>
         <article class="mode">
           <div class="mode-top"><h3>Two Devices &middot; Single-Angle</h3>
             <span class="mode-tag">1 record &middot; 1 replay</span></div>
           <p>One device films — down the line or face on, your choice — and the other does nothing but show the replay, propped in front of you where you can see it without walking over.</p>
-          <div class="plan"></div>
+          <img class="plan" src="screens/setup-two-devices-one-angle.jpg" width="1006" height="680" loading="lazy"
+               alt="A golfer in 3D with one phone filming down the line from about 3 m, and a replay display on the ground in front of the golfer.">
           <div class="plan-cap">One angle &middot; replay on its own screen</div>
         </article>
         <article class="mode">
           <div class="mode-top"><h3>Two Devices &middot; Dual-Angle</h3>
             <span class="mode-tag">2 record</span></div>
           <p>Both devices film — one down the line, one face on — and the face on device shows both angles back to you, side by side and in sync.</p>
-          <div class="plan"></div>
+          <img class="plan" src="screens/setup-two-devices-two-angles.jpg" width="1006" height="680" loading="lazy"
+               alt="A golfer in 3D with two devices about 3 m away: one films down the line, the other films face on and shows the replay.">
           <div class="plan-cap">Two angles &middot; one screen shows both</div>
         </article>
         <article class="mode">
           <div class="mode-top"><h3>Three Devices &middot; Dual-Angle</h3>
             <span class="mode-tag">2 record &middot; 1 replay</span></div>
           <p>Two phones on tripods take an angle each, and a third device in front of you — an iPad on the ground works well — plays both angles back.</p>
-          <div class="plan"></div>
+          <img class="plan" src="screens/setup-three-devices.jpg" width="1006" height="680" loading="lazy"
+               alt="A golfer in 3D with two phones about 3 m away, down the line and face on, and a replay display on the ground in front of the golfer.">
           <div class="plan-cap">Two angles &middot; dedicated replay screen</div>
         </article>
       </div>
@@ -840,9 +845,10 @@
         <div class="step">
           <div class="step-n">02</div>
           <h3>Place</h3>
-          <p>Every device about 3 m (10 ft) away, at hip height, a tripod under each. One
-             behind the ball down the line, one square to your chest, and any replay
-             screen where you can see it from address.</p>
+          <p>Every device about 3 m (10 ft) away, at hip height, a tripod under each. For
+             down the line, straight behind your swing, in line with your feet and
+             facing the target. For face on, in front of you, square to your chest. Any
+             replay screen goes where you can see it from address.</p>
         </div>
         <div class="step">
           <div class="step-n">03</div>
@@ -990,7 +996,11 @@
             </tr>
             <tr>
               <th scope="row">Placement</th>
-              <td>About <span class="mono">3 m (10 ft)</span> from the ball, at hip height. Tripod recommended.</td>
+              <td>About <span class="mono">3 m (10 ft)</span> from you, at hip height. Tripod recommended.</td>
+            </tr>
+            <tr>
+              <th scope="row">Languages</th>
+              <td>English, Norwegian, Swedish, Danish, German, French, Spanish, Italian, Japanese and Korean</td>
             </tr>
             <tr>
               <th scope="row">Requires</th>
@@ -1015,8 +1025,8 @@
         </div>
         <div>
           <h3>How do I record a golf swing from two angles at once?</h3>
-          <p>One device behind the ball down the line, one in front of you square to your
-             chest. They connect straight to each other and line their clips up on impact,
+          <p>One device straight behind your swing, in line with your feet and facing the
+             target, for down the line. One in front of you, square to your chest, for face on. They connect straight to each other and line their clips up on impact,
              so the replay shows both angles at the same instant of the swing.</p>
         </div>
         <div>
@@ -1027,7 +1037,7 @@
         </div>
         <div>
           <h3>What does MultiSwing cost?</h3>
-          <p>Nothing to download. The free version has every feature, one angle or two, auto replay and swing analysis, for 10 swings a week, with the last 7 days kept in your library and a small watermark on shared videos. MultiSwing Pro removes all three, monthly or yearly, at the price the App Store shows in your country. Cancel any time in your Apple Account settings.</p>
+          <p>Nothing to download. The free version has every feature, one angle or two, auto replay and swing analysis, for your first 30 swings and 10 a week after that, with the last 7 days kept in your library and a small watermark on shared videos. MultiSwing Pro removes all three, monthly or yearly, at the price the App Store shows in your country. Cancel any time in your Apple Account settings.</p>
         </div>
         <div>
           <h3>Down the line or face on — which should I film?</h3>
@@ -1103,7 +1113,7 @@
       "name": "How do I record a golf swing from two angles at once?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One device behind the ball down the line, one in front of you square to your chest. They connect straight to each other and line their clips up on impact, so the replay shows both angles at the same instant of the swing."
+        "text": "One device straight behind your swing, in line with your feet and facing the target, for down the line. One in front of you, square to your chest, for face on. They connect straight to each other and line their clips up on impact, so the replay shows both angles at the same instant of the swing."
       }
     },
     {
@@ -1119,7 +1129,7 @@
       "name": "What does MultiSwing cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nothing to download. The free version has every feature, one angle or two, auto replay and swing analysis, for 10 swings a week, with the last 7 days kept in your library and a small watermark on shared videos. MultiSwing Pro removes all three, monthly or yearly, at the price the App Store shows in your country. Cancel any time in your Apple Account settings."
+        "text": "Nothing to download. The free version has every feature, one angle or two, auto replay and swing analysis, for your first 30 swings and 10 a week after that, with the last 7 days kept in your library and a small watermark on shared videos. MultiSwing Pro removes all three, monthly or yearly, at the price the App Store shows in your country. Cancel any time in your Apple Account settings."
       }
     },
     {
@@ -1173,8 +1183,8 @@
       <div class="closing">
         <p class="eyebrow">Out now</p>
         <h2>Free on the App Store.</h2>
-        <p>For iPhone and iPad. Ten swings a week free, with every feature;
-           MultiSwing Pro removes the limit.</p>
+        <p>For iPhone and iPad. Your first 30 swings are free, then ten a week,
+           with every feature. MultiSwing Pro removes the limit.</p>
         <a class="store-badge" href="https://apps.apple.com/app/multiswing-golf-swing-camera/id6816972456">
             <img src="app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
           </a>
@@ -1197,280 +1207,6 @@
 </footer>
 
 <script>
-(function () {
-  "use strict";
-
-  /* ---------- setup plans ---------- */
-
-  /* The app's setup view, drawn the way the iOS app draws it
-     (SetupDiagramView.swift): a top-down plan with the stance as two shoe
-     markers, cameras on tripods with 30° neon view cones, a replay display
-     lying flat, and a badge naming each station. Scene space is normalised
-     the same way: x runs toward the target, y from behind the golfer to
-     across the ball. Neon means a camera, cyan a screen showing the replay. */
-  var NEON = "#A3E635", CYAN = "#38BDF8", CHALK = "#EFF4E9", GROUND = "#0A140E", LINE = "#2A4835";
-  var MONO = "IBM Plex Mono, ui-monospace, Menlo, monospace";
-  var W = 350, H = 200, U = H;          // the app's 1.75 aspect; U is its unit
-
-  var BALL = [0.50, 0.46], STANCE = [0.50, 0.28];
-
-  /* Where a device can stand. Down the line sits on the target line itself,
-     so its view meets the face-on view at the ball square on. The replay
-     display lies across the ball from you, where it reads from address. */
-  var STATIONS = {
-    dtl:     { spot: [0.085, 0.46], badge: "DTL",            below: true,  clearance: 0.095, tripod: true },
-    faceOn:  { spot: [0.50, 0.82],  badge: "Face On",        below: false, clearance: 0.095, tripod: true },
-    display: { spot: [0.19, 0.78],  badge: "Replay Display", below: true,  clearance: 0.115, tripod: false }
-  };
-
-  /* `alt` is a second station the device works equally well from. */
-  var MODES = {
-    single: {
-      devices: [{ at: "dtl", alt: "faceOn", records: true, replays: true }],
-      label: "Plan view: one phone on a tripod, down the line behind the ball or face on across from you."
-    },
-    twoDeviceOneRecord: {
-      devices: [{ at: "dtl", alt: "faceOn", records: true }, { at: "display", replays: true }],
-      label: "Plan view: one phone down the line or face on, and a replay display on the ground across from you."
-    },
-    twoDeviceTwoRecord: {
-      devices: [{ at: "dtl", records: true }, { at: "faceOn", records: true, replays: true }],
-      label: "Plan view: phones down the line and face on, their views meeting at the ball at a right angle; the face on phone also shows the replay."
-    },
-    threeDeviceTwoRecord: {
-      devices: [{ at: "dtl", records: true }, { at: "faceOn", records: true }, { at: "display", replays: true }],
-      label: "Plan view: phones down the line and face on, plus a replay display on the ground across from you."
-    }
-  };
-
-  var uid = 0;
-
-  function n(v) { return Math.round(v * 100) / 100; }
-  function pt(p) { return [p[0] * W, p[1] * H]; }
-  function xy(p) { return n(p[0]) + " " + n(p[1]); }
-  function angle(a, b) { return Math.atan2(b[1] - a[1], b[0] - a[0]); }
-  function dist(a, b) { return Math.hypot(b[0] - a[0], b[1] - a[1]); }
-  function at(o, theta, r) { return [o[0] + Math.cos(theta) * r, o[1] + Math.sin(theta) * r]; }
-
-  function circle(c, r, attrs) {
-    return '<circle cx="' + n(c[0]) + '" cy="' + n(c[1]) + '" r="' + n(r) + '" ' + attrs + "/>";
-  }
-
-  function caption(x, y, text, color, opacity, anchor) {
-    var size = Math.max(7, U * 0.05);
-    return '<text x="' + n(x) + '" y="' + n(y + size * 0.35) + '" fill="' + color +
-      '" fill-opacity="' + opacity + '" font-family="' + MONO + '" font-size="' + n(size) +
-      '" font-weight="600" text-anchor="' + anchor + '">' + text + "</text>";
-  }
-
-  function linear(id, from, to, stops) {
-    var s = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + n(from[0]) +
-      '" y1="' + n(from[1]) + '" x2="' + n(to[0]) + '" y2="' + n(to[1]) + '">';
-    for (var i = 0; i < stops.length; i++) {
-      s += '<stop offset="' + stops[i][0] + '" stop-color="' + NEON + '" stop-opacity="' + stops[i][1] + '"/>';
-    }
-    return s + "</linearGradient>";
-  }
-
-  /* The app's replay mark: a filled disc with the icon's clockwise loop
-     knocked out of it — tail at 3 o'clock, round to a head near 1 o'clock. */
-  function replayMark(c, r, color) {
-    var k = n(r * 0.52 / 4.8);
-    return circle(c, r, 'fill="' + color + '"') +
-      '<g transform="translate(' + xy(c) + ") scale(" + k + ')">' +
-      '<path d="M4.8 0A4.8 4.8 0 1 1 2.4 -4.16" fill="none" stroke="' + GROUND +
-        '" stroke-width="1.9" stroke-linecap="round"/>' +
-      '<path d="M4.42 -2.99L0.74 -3.13L2.45 -6.1Z" fill="' + GROUND + '"/></g>';
-  }
-
-  /* A golf shoe from above, toe toward +y: a heel a little narrower than the
-     forefoot, a straight inner edge on +x, widest across the ball of the foot. */
-  function shoe(w, l) {
-    function p(x, y) { return n(x * w) + " " + n(y * l); }
-    return "M" + p(0, -0.5) +
-      "C" + p(0.22, -0.5) + " " + p(0.36, -0.42) + " " + p(0.36, -0.28) +
-      "C" + p(0.36, -0.05) + " " + p(0.46, 0.08) + " " + p(0.50, 0.24) +
-      "C" + p(0.54, 0.40) + " " + p(0.28, 0.5) + " " + p(0, 0.5) +
-      "C" + p(-0.30, 0.5) + " " + p(-0.50, 0.36) + " " + p(-0.50, 0.18) +
-      "C" + p(-0.50, 0) + " " + p(-0.38, -0.12) + " " + p(-0.36, -0.28) +
-      "C" + p(-0.36, -0.42) + " " + p(-0.22, -0.5) + " " + p(0, -0.5) + "Z";
-  }
-
-  /* A phone on a tripod seen from above: one leg straight back, two splayed
-     forward, and the phone edge-on, square to its aim, lens toward the ball. */
-  function tripod(c, aim, tint) {
-    var s = "", third = 2 * Math.PI / 3, offsets = [0, third, -third];
-    for (var i = 0; i < offsets.length; i++) {
-      var foot = at(c, aim + Math.PI + offsets[i], U * 0.07);
-      s += '<path d="M' + xy(c) + "L" + xy(foot) + '" stroke="' + CHALK +
-           '" stroke-opacity="0.5" stroke-width="1.2"/>' +
-           circle(foot, U * 0.009, 'fill="' + CHALK + '" fill-opacity="0.65"');
-    }
-    var depth = U * 0.036, span = U * 0.13;
-    return s + '<g transform="translate(' + xy(c) + ") rotate(" + n(aim * 180 / Math.PI) + ')">' +
-      '<rect x="' + n(-depth / 2) + '" y="' + n(-span / 2) + '" width="' + n(depth) + '" height="' +
-        n(span) + '" rx="' + n(depth * 0.4) + '" fill="' + GROUND + '" stroke="' + tint + '" stroke-width="1.5"/>' +
-      circle([depth / 2, -span * 0.28], U * 0.013, 'fill="' + tint + '"') + "</g>";
-  }
-
-  /* A display lying flat, screen up, turned a little toward the golfer. */
-  function display(c, tint, id) {
-    var w = U * 0.24, h = U * 0.155, inset = U * 0.016;
-    return '<radialGradient id="' + id + 'p"><stop offset="0" stop-color="' + tint +
-        '" stop-opacity="0.18"/><stop offset="1" stop-color="' + tint + '" stop-opacity="0"/></radialGradient>' +
-      '<ellipse cx="' + n(c[0]) + '" cy="' + n(c[1]) + '" rx="' + n(w * 0.7) + '" ry="' + n(h * 0.75) +
-        '" fill="url(#' + id + 'p)"/>' +
-      '<g transform="translate(' + xy(c) + ') rotate(12)">' +
-      '<rect x="' + n(-w / 2) + '" y="' + n(-h / 2) + '" width="' + n(w) + '" height="' + n(h) +
-        '" rx="' + n(U * 0.022) + '" fill="' + GROUND + '" stroke="' + tint + '" stroke-width="1.5"/>' +
-      '<rect x="' + n(-w / 2 + inset) + '" y="' + n(-h / 2 + inset) + '" width="' + n(w - inset * 2) +
-        '" height="' + n(h - inset * 2) + '" rx="' + n(U * 0.01) + '" fill="' + tint + '" fill-opacity="0.14"/>' +
-      replayMark([0, 0], h * 0.21, tint) + "</g>";
-  }
-
-  /* A station's badge in the device's colour, with the replay mark when a
-     recording device also shows the replay. IBM Plex Mono advances 0.6 em,
-     so the width is known without measuring; textLength holds it to that
-     if a fallback font is wider. */
-  function badge(station, tint, mark, opacity) {
-    var fs = Math.max(8, U * 0.056), padX = fs * 0.6;
-    var textW = station.badge.length * fs * 0.6, markR = fs * 0.475;
-    var w = textW + (mark ? fs * 0.4 + markR * 2 : 0) + padX * 2, h = fs * 1.8;
-    var c = pt(station.spot), clear = U * station.clearance;
-    var x = station.below ? c[0] : c[0] + clear + w / 2;
-    var y = station.below ? c[1] + clear + h / 2 : c[1];
-    // Held inside the picture: the down-the-line station sits near the edge.
-    x = Math.min(Math.max(x, w / 2 + 1), W - w / 2 - 1);
-    y = Math.min(Math.max(y, h / 2 + 1), H - h / 2 - 1);
-    var left = x - w / 2 + padX;
-
-    var s = '<g opacity="' + opacity + '">' +
-      '<rect x="' + n(x - w / 2) + '" y="' + n(y - h / 2) + '" width="' + n(w) + '" height="' + n(h) +
-        '" rx="' + n(h / 2) + '" fill="' + GROUND + '" fill-opacity="0.92" stroke="' + tint +
-        '" stroke-opacity="0.9"/>' +
-      // Centred on the capitals, not the line box, which sits them low.
-      '<text x="' + n(left) + '" y="' + n(y + fs * 0.35) + '" fill="' + tint + '" font-family="' + MONO +
-        '" font-size="' + n(fs) + '" font-weight="700" textLength="' + n(textW) +
-        '" lengthAdjust="spacingAndGlyphs">' + station.badge + "</text>";
-    if (mark) { s += replayMark([left + textW + fs * 0.4 + markR, y], markR, CYAN); }
-    return s + "</g>";
-  }
-
-  function plan(mode) {
-    var spec = MODES[mode], devices = spec.devices;
-    var id = "plan" + (uid++);
-    var ball = pt(BALL);
-    var defs = "", s = "", i, d;
-
-    // A faint survey grid squared on the ball, fading out toward every edge
-    // so it dissolves into the card. Radii as in the app, scaled to this
-    // width, and squashed so the fade also clears the top and bottom.
-    var step = U * 0.125, grid = "", x, y;
-    for (x = ball[0] % step; x < W; x += step) { grid += "M" + n(x) + " 0V" + H; }
-    for (y = ball[1] % step; y < H; y += step) { grid += "M0 " + n(y) + "H" + W; }
-    var scale = W / 326, end = 150 * scale, start = 80 * scale / end;
-    var squash = Math.min(1, H * 0.525 / end);
-    defs += '<radialGradient id="' + id + 'f" gradientUnits="userSpaceOnUse" cx="' + W / 2 + '" cy="' + H / 2 +
-        '" r="' + n(end) + '" gradientTransform="translate(0 ' + n(H / 2 * (1 - squash)) + ") scale(1 " + n(squash) + ')">' +
-      '<stop offset="' + n(start) + '" stop-color="#fff"/>' +
-      '<stop offset="' + n((start + 1) / 2) + '" stop-color="#ccc"/>' +
-      '<stop offset="1" stop-color="#000"/></radialGradient>' +
-      '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="-4" y="-4" width="' + (W + 8) + '" height="' + (H + 8) + '">' +
-      '<rect x="-4" y="-4" width="' + (W + 8) + '" height="' + (H + 8) + '" fill="url(#' + id + 'f)"/></mask>';
-    s += '<path d="' + grid + '" stroke="' + LINE + '" stroke-opacity="0.45" stroke-width="0.5" mask="url(#' + id + 'm)"/>';
-
-    // Target line, starting a little behind the ball.
-    var tip = W * 0.97, back = tip - U * 0.05, flare = U * 0.026;
-    s += '<path d="M' + n(ball[0] - U * 0.42) + " " + n(ball[1]) + "H" + n(back) + '" stroke="' + CHALK +
-           '" stroke-opacity="0.45" stroke-dasharray="5 4"/>' +
-         '<path d="M' + n(tip) + " " + n(ball[1]) + "L" + n(back) + " " + n(ball[1] - flare) + "V" +
-           n(ball[1] + flare) + 'Z" fill="' + CHALK + '" fill-opacity="0.6"/>' +
-         caption(tip, ball[1] - U * 0.075, "TARGET", CHALK, 0.55, "end");
-
-    // The 30° fields of view, fading out past the ball, with their centre lines.
-    for (i = 0; i < devices.length; i++) {
-      d = devices[i];
-      if (!d.records) { continue; }
-      var o = pt(STATIONS[d.at].spot), aim = angle(o, ball);
-      var len = dist(o, ball) + U * 0.24, half = Math.PI / 12, far = at(o, aim, len);
-      defs += linear(id + "c" + i, o, far, [[0, 0.30], [0.5, 0.10], [1, 0]]) +
-              linear(id + "e" + i, o, far, [[0, 0.55], [1, 0]]);
-      s += '<path d="M' + xy(o) + "L" + xy(at(o, aim - half, len)) + "A" + n(len) + " " + n(len) + " 0 0 1 " +
-             xy(at(o, aim + half, len)) + 'Z" fill="url(#' + id + "c" + i + ')"/>' +
-           '<path d="M' + xy(at(o, aim - half, len * 0.8)) + "L" + xy(o) + "L" + xy(at(o, aim + half, len * 0.8)) +
-             '" fill="none" stroke="url(#' + id + "e" + i + ')" stroke-width="0.75"/>' +
-           '<path d="M' + xy(o) + "L" + xy(ball) + '" stroke="' + NEON +
-             '" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="2 3"/>';
-    }
-
-    // Two fixed cameras meet at the ball square on.
-    var fixed = devices.filter(function (dev) { return dev.records && !dev.alt; });
-    if (fixed.length === 2) {
-      var sq = U * 0.07;
-      var p1 = at(ball, angle(ball, pt(STATIONS[fixed[0].at].spot)), sq);
-      var p3 = at(ball, angle(ball, pt(STATIONS[fixed[1].at].spot)), sq);
-      var p2 = [p1[0] + p3[0] - ball[0], p1[1] + p3[1] - ball[1]];
-      s += '<path d="M' + xy(p1) + "L" + xy(p2) + "L" + xy(p3) + '" fill="none" stroke="' + CHALK + '" stroke-opacity="0.8"/>' +
-           caption(ball[0] + (p2[0] - ball[0]) * 1.9, ball[1] + (p2[1] - ball[1]) * 1.9, "90°", CHALK, 0.8, "middle");
-    }
-
-    // Impact zone and ball.
-    defs += '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="' + CHALK +
-      '" stop-opacity="0.14"/><stop offset="1" stop-color="' + CHALK + '" stop-opacity="0"/></radialGradient>';
-    s += circle(ball, U * 0.13, 'fill="url(#' + id + 'g)"') +
-         circle(ball, U * 0.06, 'fill="none" stroke="' + CHALK +
-           '" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="2 2.5"') +
-         circle(ball, U * 0.022, 'fill="#fff" stroke="' + GROUND + '" stroke-opacity="0.6" stroke-width="0.75"');
-
-    // The stance: trail foot nearly square, lead foot flared to the target.
-    var g = pt(STANCE), hw = U * 0.115, fl = U * 0.13, fw = U * 0.06, outline = shoe(fw, fl);
-    var feet = [[-hw, 6, 1], [hw, -22, -1]];
-    for (i = 0; i < feet.length; i++) {
-      s += '<g transform="translate(' + xy([g[0] + feet[i][0], g[1]]) + ") rotate(" + feet[i][1] +
-             ") scale(" + feet[i][2] + ' 1)">' +
-           '<path d="' + outline + '" fill="' + CHALK + '" fill-opacity="0.92"/>' +
-           '<path d="M' + n(-fw * 0.22) + " " + n(-fl * 0.26) + "H" + n(fw * 0.22) + '" stroke="' + GROUND +
-             '" stroke-opacity="0.5"/></g>';
-    }
-
-    // Either station a device may take, outlined.
-    for (i = 0; i < devices.length; i++) {
-      if (!devices[i].alt) { continue; }
-      var both = [devices[i].at, devices[i].alt];
-      for (var j = 0; j < both.length; j++) {
-        s += circle(pt(STATIONS[both[j]].spot), U * 0.075, 'fill="none" stroke="' + CHALK +
-               '" stroke-opacity="0.25" stroke-width="0.75" stroke-dasharray="3 3"');
-      }
-    }
-
-    for (i = 0; i < devices.length; i++) {
-      d = devices[i];
-      var st = STATIONS[d.at], c = pt(st.spot), tint = d.records ? NEON : CYAN;
-      s += st.tripod ? tripod(c, angle(c, ball), tint) : display(c, tint, id);
-    }
-
-    // Badges last. A device with two stations lights the one it is drawn at.
-    for (i = 0; i < devices.length; i++) {
-      d = devices[i];
-      var color = d.records ? NEON : CYAN, mark = !!(d.records && d.replays);
-      s += badge(STATIONS[d.at], color, mark, 1);
-      if (d.alt) { s += badge(STATIONS[d.alt], color, mark, 0.35); }
-    }
-
-    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + spec.label + '">' +
-      "<defs>" + defs + "</defs>" + s + "</svg>";
-  }
-
-  /* The cards live in the HTML; only their plans are drawn here, in the
-     order the markup declares them. */
-  var order = ["single", "twoDeviceOneRecord", "twoDeviceTwoRecord", "threeDeviceTwoRecord"];
-  var plans = document.querySelectorAll("#modes .plan");
-  for (var p = 0; p < plans.length && p < order.length; p++) {
-    plans[p].innerHTML = plan(order[p]);
-  }
-
-})();
-
 /* The hero replay loops by itself; for anyone who has asked their system
    for less motion it stays on its first frame, with controls to play it. */
 (function () {
