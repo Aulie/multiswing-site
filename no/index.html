@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6816972456">
+
+<title>MultiSwing &ndash; film og analyser golfsvingen med iPhone og iPad</title>
+<meta name="description" content="Gratis app som filmer golfsvingen din med iPhone og iPad. Film fra én vinkel eller to: hver sving vises automatisk i sakte film, med feilen det er verdt å rette på.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="MultiSwing &ndash; film og analyser golfsvingen">
+<meta property="og:description" content="Slå et slag og se reprisen, fra én vinkel eller to, sekunder etter slaget. Opptak og analyse av golfsvingen for iPhone og iPad.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="MultiSwing">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image" content="https://multiswinggolf.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MultiSwing – golfkamera med automatisk reprise fra én eller to vinkler, for iPhone og iPad">
+
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../icon.png">
+
+<link rel="canonical" href="https://multiswinggolf.com/no/">
+<link rel="alternate" hreflang="en" href="https://multiswinggolf.com/">
+<link rel="alternate" hreflang="nb" href="https://multiswinggolf.com/no/">
+<link rel="alternate" hreflang="x-default" href="https://multiswinggolf.com/">
+<meta property="og:url" content="https://multiswinggolf.com/no/">
+
+<!-- og.png is generated, not designed — the logo, the name and one line of
+     copy on the site's own background, rendered from tools/icon/og.html by
+     tools/icon/build.sh. Replace it if the app ever earns a real launch graphic.
+     app-store-badge.svg is Apple's own artwork (developer.apple.com marketing
+     guidelines): use it as is, never redrawn or recoloured. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  /* MultiSwing — the app's own palette, tuned for the range: a
+     near-black forest ground so the accents and off-white text hold their
+     contrast in sunlight. Neon means recording and cyan means replay, as
+     in the app; bunker sand stays as the second neutral. Every colour is
+     painted explicitly so it holds on any host. */
+  :root {
+    --ground:      #0A140E;
+    --ground-2:    #0E1C13;
+    --panel:       #122419;
+    --panel-2:     #17301F;
+    --line:        #2A4835;
+    --line-soft:   #1E3627;
+    --neon:        #A3E635;
+    --cyan:        #38BDF8;
+    --chalk:       #EFF4E9;
+    --muted:       rgba(226, 232, 240, 0.85);
+    --sand:        #D9C79C;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --shell: 1120px;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--chalk);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-inline: 20px;
+  }
+
+  h1, h2, h3, .hero-title {
+    color: #FFFFFF;
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p { margin: 0; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin: 0;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: rgba(10, 20, 14, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .topbar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .wordmark .suffix {
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: var(--muted);
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+  @media (max-width: 420px) {
+    .wordmark .suffix { font-size: 12px; margin-left: 6px; }
+  }
+  .wordmark .appicon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 23%;
+  }
+  .topbar nav {
+    display: flex;
+    gap: 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .topbar nav a { color: inherit; text-decoration: none; }
+  .topbar nav a:hover { color: var(--chalk); }
+  @media (max-width: 720px) { .topbar nav { display: none; } }
+  .topbar .lang {
+    color: var(--chalk);
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .topbar .lang:hover { border-color: var(--neon); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: 72px 56px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 52px;
+    align-items: center;
+  }
+  /* The H1 is the eyebrow line, so the page's main heading carries the
+     search phrase; the slogan below it is styled as the headline. */
+  .hero h1.eyebrow { font-weight: inherit; line-height: inherit; text-wrap: wrap; }
+  .hero .hero-title {
+    font-size: clamp(38px, 6.4vw, 66px);
+    margin-block: 18px 20px;
+  }
+  .hero .hero-title em {
+    font-style: normal;
+    color: var(--neon);
+  }
+  .hero-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--neon);
+    color: #0A140E;
+  }
+  .btn-primary:hover { background: #BEF264; }
+  .btn-ghost {
+    border-color: var(--line);
+    color: var(--chalk);
+  }
+  .btn-ghost:hover { border-color: var(--neon); }
+  .cta-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* ---------- App Store badge ---------- */
+  /* Apple's artwork at no less than its 40 px minimum height, with clear
+     space around it as the guidelines ask; nothing drawn over or around it. */
+  .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
+  .store-badge img { display: block; height: 48px; width: auto; }
+  .store-badge:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; }
+
+  .sr-only, .hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Hero visual: the app's own setup card — the mode, its badges and what
+     each device does — around a real dual-angle replay: one swing filmed
+     with MultiSwing in the three-device mode, two phones recording and an
+     iPad on the ground replaying, side by side and synced on impact. */
+  .radar-card {
+    border: 1.5px solid var(--neon);
+    border-radius: 16px;
+    background: var(--panel);
+    padding: 18px 18px 0;
+    overflow: hidden;
+  }
+  .radar-head b {
+    display: block;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .radar-head span { font-size: 14px; color: var(--muted); }
+  .hero-video {
+    position: relative;
+    margin: 12px 0 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 1088 / 960;
+  }
+  .hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Each angle's name over its half; the right half starts after the 8 px
+     divider, at 548 of 1088 px. */
+  .hero-video .tag { position: absolute; top: 8px; }
+  .hero-video .tag.left { left: 8px; }
+  .hero-video .tag.right { left: calc(50.37% + 8px); }
+  .radar-legend {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .radar-legend li {
+    display: grid;
+    grid-template-columns: 142px 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border: 1px solid var(--neon);
+    border-radius: 999px;
+    background: rgba(163, 230, 53, 0.1);
+    color: var(--neon);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .tag .loop { width: 12px; height: 12px; }
+  .radar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-inline: -18px;
+    padding: 11px 18px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .sync-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--neon);
+    margin-right: 7px;
+    vertical-align: middle;
+  }
+
+  /* Hero capability row: what the app does, stated before the fold. */
+  .caps {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .caps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .caps svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: var(--neon);
+  }
+  .caps svg.replay { color: var(--cyan); }
+  .caps b {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--chalk);
+    line-height: 1.35;
+  }
+  .caps span {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* ---------- generic section ---------- */
+  section { padding-block: 76px; }
+  .sec-head { max-width: 62ch; margin-bottom: 40px; }
+  .sec-head h2 {
+    font-size: clamp(27px, 3.6vw, 40px);
+    margin-block: 14px 16px;
+  }
+  .sec-head p { color: var(--muted); font-size: 17px; }
+
+  /* ---------- steps ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .step {
+    /* Section moved onto --ground, so the cards lift to --panel to stay visible. */
+    background: var(--panel);
+    padding: 26px 22px 30px;
+  }
+  .step-n {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--neon);
+    letter-spacing: 0.1em;
+  }
+  .step-tag {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .step p b { color: var(--chalk); font-weight: 600; }
+  .step h3 {
+    font-size: 19px;
+    margin-block: 12px 9px;
+  }
+  .step p { font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------- modes ---------- */
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .mode {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    padding: 20px 20px 22px;
+  }
+  .mode-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .mode h3 { font-size: 17px; }
+  .mode-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--neon);
+    white-space: nowrap;
+  }
+  .mode > p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .plan {
+    background: var(--ground-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .plan-cap {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  @media (max-width: 760px) { .modes { grid-template-columns: 1fr; } }
+
+  /* Screenshots of the app itself, taken on the owner's devices: framed as
+     screens, with the corner radius of the glass rather than a drawn device. */
+  .setups-intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .setups-intro .sec-head { margin-bottom: 0; }
+  .shot-phone {
+    width: 250px;
+    margin: 0;
+    border-radius: 34px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+  .shot-phone img, .shot-tablet img { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) {
+    .setups-intro { grid-template-columns: 1fr; gap: 28px; }
+    .shot-phone { width: 220px; justify-self: center; }
+  }
+  .shot-tablet { margin: 0 0 34px; }
+  .shot-tablet .frame {
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+  .shot-tablet figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ---------- detection ---------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; gap: 34px; } }
+
+  .gate { display: grid; gap: 12px; }
+  .gate-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--panel);
+    padding: 15px 17px;
+  }
+  .gate-row.result {
+    background: var(--panel-2);
+    border-color: var(--neon);
+  }
+  .gate-ico {
+    flex: none;
+    width: 34px; height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--ground-2);
+    border: 1px solid var(--line);
+  }
+  .gate-row.result .gate-ico { background: rgba(163,230,53,0.14); border-color: transparent; }
+  .gate-txt b {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .gate-txt span { font-size: 13.5px; color: var(--muted); }
+  .gate-and {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--neon);
+    padding-left: 17px;
+  }
+
+  /* ---------- checks ---------- */
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 6px;
+  }
+  .check {
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--chalk);
+  }
+  .note {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+  .positions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 26px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  .position {
+    flex: 1 1 120px;
+    padding: 15px 18px;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+  }
+  .position:last-child { border-right: 0; }
+  .position b {
+    display: block;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .position span {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- table ---------- */
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  td:first-child { color: var(--muted); white-space: nowrap; }
+  td b { font-weight: 600; }
+  td .mono { font-family: var(--mono); font-size: 13.5px; }
+
+  /* ---------- faq ---------- */
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 46px;
+  }
+  .faq h3 {
+    font-size: 16.5px;
+    line-height: 1.3;
+    margin-bottom: 9px;
+  }
+  .faq p { font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .faq { grid-template-columns: 1fr; gap: 26px; }
+  }
+
+  /* ---------- closing ---------- */
+  .closing {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(140deg, var(--panel-2), var(--ground-2));
+    padding: 48px 36px;
+    text-align: center;
+  }
+  .closing h2 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 14px; }
+  .closing p { color: var(--muted); max-width: 46ch; margin-inline: auto; }
+  .closing .store-badge { margin-top: 28px; }
+
+  footer {
+    border-top: 1px solid var(--line-soft);
+    margin-top: 76px;
+    padding-block: 30px 44px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .foot-in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  a:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+    .hero { padding-block: 48px 40px; }
+    section { padding-block: 56px; }
+  }
+</style>
+
+<style>
+  /* Baseline the hosting platform used to supply; kept so the standalone page
+     renders identically to the version it was designed against. */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  :root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <div class="wordmark">
+      <img class="appicon" src="data:image/png;base64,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" alt="" width="26" height="26">
+      MultiSwing<span class="suffix">– svinganalyse for golf</span>
+    </div>
+    <nav>
+      <a href="#setups">Oppsett</a>
+      <a href="#how">Slik virker det</a>
+      <a href="#detection">Gjenkjenning</a>
+      <a href="#specs">Detaljer</a>
+      <a href="#faq">Spørsmål</a>
+    </nav>
+    <a class="lang" href="../" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <h1 class="eyebrow">Film golfsvingen · én vinkel eller to · iPhone og iPad</h1>
+        <p class="hero-title">Slå et slag. Se reprisen. <em>Vit hva du skal rette på.</em></p>
+        <p class="hero-lead">
+          MultiSwing viser hver sving i reprise av seg selv, sekunder etter slaget, fra én vinkel eller to side om side og synket. Så følger appen kroppen din gjennom svingen og peker ut feilen det er verdt å jobbe med. Bruk én enhet, eller opptil tre.
+        </p>
+        <ul class="caps">
+          <li>
+            <svg class="replay" viewBox="0 0 100 100" aria-hidden="true">
+              <!-- The logo's loop: one arc clockwise round to the arrowhead at
+                   1 o'clock, and a second, fainter arc on the right — two
+                   angles, one replay. Geometry copied from tools/icon/logo. -->
+              <path d="M43.9 84.5A35 35 0 1 1 72.5 23.2" fill="none" stroke="currentColor"
+                    stroke-width="9" stroke-linecap="round"/>
+              <polygon points="80.9,30.3 77.5,15.7 65.9,29.5" fill="currentColor"
+                       stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M84.5 43.9A35 35 0 0 1 62 82.9" fill="none" stroke="currentColor"
+                    stroke-width="9" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+            <div><b>Reprise med en gang</b><span>Ingen knapp, hver sving</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="1.6" y="4" width="7.4" height="12" rx="2" fill="none"
+                    stroke="currentColor" stroke-width="1.7"/>
+              <rect x="11" y="4" width="7.4" height="12" rx="2" fill="none"
+                    stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+            <div><b>Én eller to vinkler</b><span>Bakfra og forfra</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3.6 10.6l3.8 3.8L16.4 5" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div><b>Hva du bør jobbe med</b><span>Sju vanlige feil, lest av kroppen</span></div>
+          </li>
+        </ul>
+        <div class="cta-row">
+          <a class="store-badge" href="https://apps.apple.com/no/app/multiswing-golf-swing-camera/id6816972456?l=nb">
+            <img src="app-store-badge.svg" alt="Last ned fra App Store" width="144" height="48">
+          </a>
+          <a class="btn btn-ghost" href="#how">Se hvordan det virker</a>
+        </div>
+        <p class="cta-note">Gratis på App Store · iPhone og iPad · iOS 26 eller nyere</p>
+      </div>
+
+      <div class="radar-card">
+        <div class="radar-head">
+          <b>Tre enheter | To vinkler</b>
+          <span>2 tar opp · 1 viser reprise</span>
+        </div>
+        <div class="hero-video">
+          <video id="heroReplay" autoplay muted loop playsinline preload="auto"
+                 poster="../hero-replay.jpg" width="1088" height="960"
+                 aria-label="En ekte golfsving filmet bakfra og forfra samtidig, vist side om side og synket på balltreffet, ned til en femdel av farten gjennom slaget.">
+            <source src="../hero-replay.mp4" type="video/mp4">
+          </video>
+          <span class="tag left" aria-hidden="true">Down The Line</span>
+          <span class="tag right" aria-hidden="true">Face On</span>
+        </div>
+        <ul class="radar-legend">
+          <li><span class="tag">DTL</span>Tar opp bakfra</li>
+          <li><span class="tag">Face On</span>Tar opp forfra</li>
+          <li><span class="tag">Repriseskjerm <svg class="loop" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="6.5" fill="#38BDF8"/><g transform="scale(0.7)"><path d="M4.8 0A4.8 4.8 0 1 1 2.4 -4.16" fill="none" stroke="#0A140E" stroke-width="1.9" stroke-linecap="round"/><path d="M4.42 -2.99L0.74 -3.13L2.45 -6.1Z" fill="#0A140E"/></g></svg></span>Viser begge vinklene, på bakken foran deg</li>
+        </ul>
+        <div class="radar-foot">
+          <span><i class="sync-dot"></i>Synket på balltreff</span>
+          <span>0,2× i balltreffet · 120 fps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="setups" style="background:var(--ground-2);border-block:1px solid var(--line-soft);">
+    <div class="shell">
+      <div class="setups-intro">
+        <div class="sec-head">
+          <p class="eyebrow">Oppsett</p>
+          <h2>Bruk én, to eller tre enheter.</h2>
+          <p>Du velger oppsett på startskjermen, så gir appen hver enhet sin jobb.</p>
+        </div>
+        <figure class="shot-phone">
+          <img src="screens/start-screen.jpg" width="600" height="1259" loading="lazy"
+               alt="Startskjermen i MultiSwing på en iPhone: de fire oppsettene som kort. Én enhet er valgt, med et 3D-bilde av hvor telefonen skal stå og knappen Start opptak.">
+        </figure>
+      </div>
+      <!-- Static markup on purpose. These four cards were built by JavaScript,
+           which left the most keyword-dense copy on the page out of the HTML
+           entirely, invisible to any crawler that does not run scripts. The
+           pictures are the app's own, cropped from its start screen. -->
+      <div class="modes" id="modes">
+        <article class="mode">
+          <div class="mode-top"><h3>Én enhet &middot; Én vinkel</h3>
+            <span class="mode-tag">Opptak og reprise</span></div>
+          <p>Ta opp og se reprisen på samme enhet. Film bakfra (down the line) eller forfra (face on). Begge deler fungerer, så velg vinkelen som viser det du jobber med i dag. Du trenger ikke å koble til noe.</p>
+          <img class="plan" src="screens/setup-one-device.jpg" width="1006" height="680" loading="lazy"
+               alt="En golfspiller i 3D med én telefon på stativ omtrent 3 m bak svingen, på linje med føttene. Den tar opp og viser reprisen.">
+          <div class="plan-cap">Én valgfri vinkel &middot; opptak og reprise</div>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><h3>To enheter &middot; Én vinkel</h3>
+            <span class="mode-tag">1 tar opp &middot; 1 viser reprise</span></div>
+          <p>Én enhet filmer, bakfra eller forfra etter eget valg. Den andre viser bare reprisen, foran deg, så du slipper å gå bort til telefonen.</p>
+          <img class="plan" src="screens/setup-two-devices-one-angle.jpg" width="1006" height="680" loading="lazy"
+               alt="En golfspiller i 3D med én telefon som filmer bakfra fra omtrent 3 m, og en repriseskjerm på bakken foran spilleren.">
+          <div class="plan-cap">Én vinkel &middot; reprise på egen skjerm</div>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><h3>To enheter &middot; To vinkler</h3>
+            <span class="mode-tag">2 tar opp</span></div>
+          <p>Begge enhetene filmer, én bakfra og én forfra. Den som står foran deg, viser begge vinklene side om side og synket.</p>
+          <img class="plan" src="screens/setup-two-devices-two-angles.jpg" width="1006" height="680" loading="lazy"
+               alt="En golfspiller i 3D med to enheter omtrent 3 m unna: én filmer bakfra, den andre filmer forfra og viser reprisen.">
+          <div class="plan-cap">To vinkler &middot; én skjerm viser begge</div>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><h3>Tre enheter &middot; To vinkler</h3>
+            <span class="mode-tag">2 tar opp &middot; 1 viser reprise</span></div>
+          <p>To telefoner på stativ filmer hver sin vinkel, og en tredje enhet foran deg viser begge. En iPad på bakken fungerer godt.</p>
+          <img class="plan" src="screens/setup-three-devices.jpg" width="1006" height="680" loading="lazy"
+               alt="En golfspiller i 3D med to telefoner omtrent 3 m unna, bakfra og forfra, og en repriseskjerm på bakken foran spilleren.">
+          <div class="plan-cap">To vinkler &middot; egen repriseskjerm</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="eyebrow">Slik virker det</p>
+        <h2>Sett det opp én gang, og la telefonen stå.</h2>
+        <p>Med én enhet er det tre steg. Med to eller tre kobler du dem til hverandre først. Etter det følger appen med på slagene, og du slår bare baller.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">01<span class="step-tag">To eller tre enheter</span></div>
+          <h3>Koble til</h3>
+          <p>Åpne MultiSwing på hver enhet, velg samme økt og gi hver enhet sin oppgave. Ha Wi-Fi og Bluetooth på. Enhetene snakker direkte med hverandre, så du trenger ikke noe nettverk. <b>Med én enhet er det ingenting å koble til, så da kommer ikke dette steget opp.</b></p>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <h3>Plasser</h3>
+          <p>Sett enhetene omtrent 3 m unna, i hoftehøyde, helst på stativ. Bakfra (down the line): rett bak svingen, på linje med føttene og rettet mot målet. Forfra (face on): foran deg, rett mot brystet. En repriseskjerm setter du der du ser den fra oppstillingen.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <h3>Finn utsnittet</h3>
+          <p>Få hele kroppen og hele svingen inn i bildet. Banneret blir grønt når appen ser deg.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <h3>Sving</h3>
+          <p>Reprisen åpner seg av seg selv, hver gang. Prøvesvinger og waggles blir ignorert, så biblioteket holder seg ryddig.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detection" style="background:var(--ground-2);border-block:1px solid var(--line-soft);">
+    <div class="shell two-col">
+      <div>
+        <p class="eyebrow">Gjenkjenning</p>
+        <h2 style="font-size:clamp(27px,3.6vw,40px);margin-block:14px 18px;">
+          Den venter på treffet, ikke på at du trykker på opptak.
+        </h2>
+        <p style="color:var(--muted);font-size:17px;">
+          MultiSwing ser og lytter samtidig: kroppen din gjennom kameraet og lyden av treffet gjennom mikrofonen. En sving lagres bare når begge stemmer, så prøvesvinger, waggles og spilleren i nabobåsen havner ikke i biblioteket ditt.
+        </p>
+      </div>
+      <div class="gate">
+        <div class="gate-row">
+          <div class="gate-ico">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="5" r="2.4" fill="#C2C8CE"/>
+              <path d="M10 8v5m0 0-3 4m3-4 3 4M6 10h8" fill="none" stroke="#C2C8CE"
+                    stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gate-txt">
+            <b>Bilde</b> <span>Kroppen og svingen din, gjennom kameraet.</span>
+          </div>
+        </div>
+        <div class="gate-and">Begge må stemme</div>
+        <div class="gate-row">
+          <div class="gate-ico">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h2.5l2-4 2.5 9 2.5-7 1.5 4H17" fill="none" stroke="#C2C8CE"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="gate-txt">
+            <b>Lyd</b> <span>Lyden av køllen som treffer ballen.</span>
+          </div>
+        </div>
+        <div class="gate-row result">
+          <div class="gate-ico">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10.5l4 4 8-9" fill="none" stroke="#A3E635" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="gate-txt">
+            <b>Svingen lagres, reprisen åpnes</b> <span>Med to vinkler er de allerede synket på balltreffet.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="eyebrow">Svinganalyse</p>
+        <h2>Se hva du skal rette på, rett etter slaget.</h2>
+        <p>Appen analyserer svingen du nettopp slo. <b>Du slår av analysen med ett trykk</b> hvis du bare vil se reprisen.</p>
+      </div>
+      <figure class="shot-tablet">
+        <div class="frame">
+          <img src="screens/replay-analysis-1080.jpg"
+               srcset="screens/replay-analysis-1080.jpg 1080w, screens/replay-analysis.jpg 2160w"
+               sizes="(max-width: 1160px) calc(100vw - 40px), 1080px"
+               width="2160" height="1556" loading="lazy"
+               alt="Reprisen på en iPad, stoppet i balltreffet: bakfra og forfra side om side, tre feil som kort, Early Extension åpen med en pil tegnet på hoftene og et tips, og merker for oppstilling, topp og balltreff på tidslinjen.">
+        </div>
+        <figcaption>Stoppet i balltreffet: Early Extension er funnet i vinkelen bakfra, tegnet på svingen, med et tips om hva du kan prøve i stedet.</figcaption>
+      </figure>
+      <div class="checks">
+        <span class="check">Hodebevegelse</span>
+        <span class="check">Hendene på toppen</span>
+        <span class="check">Reverse Spine Angle</span>
+        <span class="check">Hip Sway</span>
+        <span class="check">Early Extension</span>
+        <span class="check">Over the Top</span>
+        <span class="check">Loss of Posture</span>
+      </div>
+      <p class="note" style="margin-top:26px;">Hver feil er knyttet til øyeblikket i svingen der den skjer:</p>
+      <div class="positions" style="margin-top:12px;">
+        <div class="position"><span>Posisjon 1</span><b>Oppstilling</b></div>
+        <div class="position"><span>Posisjon 2</span><b>Toppen</b></div>
+        <div class="position"><span>Posisjon 3</span><b>Overgang</b></div>
+        <div class="position"><span>Posisjon 4</span><b>Balltreff</b></div>
+      </div>
+      <p class="note">
+        Trykk på oppstilling, toppen eller balltreff for å hoppe rett dit.<br> Hver sjekk trenger en vinkel som viser feilen: sway, ryggvinkel og håndposisjon ses forfra, early extension bakfra. Film begge, så får du alle sjekkene.
+      </p>
+    </div>
+  </section>
+
+  <section id="specs" style="background:var(--ground-2);border-block:1px solid var(--line-soft);">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="eyebrow">Detaljer</p>
+        <h2>Hva den trenger, og hva den gjør.</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row">Opptak</th>
+              <td><b>60, 120 eller 240 fps</b><span class="mono"> · det høyeste avhenger av enheten</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Reprisehastighet</th>
+              <td class="mono">1× · 0,5× · 0,25× · 0,1×</td>
+            </tr>
+            <tr>
+              <th scope="row">Vinkler</th>
+              <td>Bakfra (down the line) og forfra (face on), side om side og synket på balltreffet</td>
+            </tr>
+            <tr>
+              <th scope="row">Tilkobling</th>
+              <td>Direkte mellom enhetene over Wi-Fi og Bluetooth. <b>Ingen ruter, ingen konto, ingen sky.</b></td>
+            </tr>
+            <tr>
+              <th scope="row">Bibliotek</th>
+              <td>Hver sving lagres og sorteres per dag, og kan lagres i Bilder</td>
+            </tr>
+            <tr>
+              <th scope="row">Plassering</th>
+              <td>Omtrent <span class="mono">3 m</span> fra deg, i hoftehøyde. Stativ anbefales.</td>
+            </tr>
+            <tr>
+              <th scope="row">Språk</th>
+              <td>Norsk, engelsk, svensk, dansk, tysk, fransk, spansk, italiensk, japansk og koreansk</td>
+            </tr>
+            <tr>
+              <th scope="row">Krever</th>
+              <td>iOS 26 eller nyere · iPhone og iPad</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="eyebrow">Spørsmål</p>
+        <h2>Spørsmål om å filme golfsvingen.</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <h3>Kan jeg filme golfsvingen min uten at noen holder telefonen?</h3>
+          <p>Ja. Sett telefonen på et stativ omtrent 3 m unna, i hoftehøyde, og begynn å slå. MultiSwing lytter etter treffet og følger svingen din, så ingen trenger å holde telefonen eller trykke på opptak.</p>
+        </div>
+        <div>
+          <h3>Hvordan filmer jeg golfsvingen fra to vinkler samtidig?</h3>
+          <p>Sett én enhet rett bak svingen, på linje med føttene og rettet mot målet (down the line), og én foran deg, rett mot brystet (face on). De kobler seg direkte til hverandre og synkroniserer klippene på balltreffet, så reprisen viser begge vinklene i samme øyeblikk.</p>
+        </div>
+        <div>
+          <h3>Trenger jeg to telefoner?</h3>
+          <p>Nei. Én enhet tar opp og viser reprisen alene, fra den vinkelen du vil. Med to får du enten en egen repriseskjerm eller en vinkel til. Med tre får du begge vinklene og en skjerm å se dem på.</p>
+        </div>
+        <div>
+          <h3>Hva koster MultiSwing?</h3>
+          <p>Appen er gratis å laste ned. Gratisversjonen har alle funksjonene, med én eller to vinkler, automatisk reprise og svinganalyse. Du får 30 svinger til å starte med og deretter 10 i uken, de siste 7 dagene i biblioteket og et lite vannmerke på videoer du deler. MultiSwing Pro fjerner alle tre begrensningene, med betaling per måned eller år. Prisen ser du i App Store. Du kan si opp når som helst i innstillingene for Apple-kontoen din.</p>
+        </div>
+        <div>
+          <h3>Bakfra eller forfra – hva bør jeg filme?</h3>
+          <p>Det kommer an på hva du jobber med. Sway, ryggvinkel og håndposisjon på toppen ses forfra (face on). Early extension og hendenes bane i nedsvingen ses bakfra (down the line). Film begge, så får du alle sjekkene.</p>
+        </div>
+        <div>
+          <h3>Trenger den Wi-Fi, mobildekning eller konto?</h3>
+          <p>Nei, ingen av dem. Enhetene finner hverandre direkte over Wi-Fi og Bluetooth, uten nettverk, og analysen kjører på enheten. Ingenting lastes opp, og du trenger ikke å logge inn. Unntaket er når du kjøper eller gjenoppretter MultiSwing Pro. Det går gjennom App Store med Apple-kontoen din og krever nett akkurat da.</p>
+        </div>
+        <div>
+          <h3>Hvor mange bilder i sekundet trenger jeg?</h3>
+          <p>120 bilder i sekundet er nok til å se posisjonene tydelig. 240, på enheter som støtter det, er skarpt selv i en tidel av farten. Du velger 60, 120 eller 240 i innstillingene.</p>
+        </div>
+        <div>
+          <h3>Blir biblioteket fullt av prøvesvinger?</h3>
+          <p>Nei. En sving lagres bare når kameraet og mikrofonen er enige: bevegelsen og lyden av treffet sammen. Prøvesvinger, waggles og spilleren i nabobåsen blir ignorert.</p>
+        </div>
+        <div>
+          <h3>Hva må til for at appen skal se meg?</h3>
+          <p>Hele kroppen og hele svingen må være i bildet. Banneret blir grønt når appen ser deg. Godt lys og en bakgrunn uten folk som går forbi, gjør gjenkjenningen sikrere.</p>
+        </div>
+      </div>
+
+      <!-- The offer is the free download only: Pro's price differs by
+           country, and a wrong number is one Google may show to people. -->
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MultiSwing",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "iOS 26.0 eller nyere",
+        "url": "https://multiswinggolf.com/no/",
+        "inLanguage": "nb",
+        "installUrl": "https://apps.apple.com/no/app/multiswing-golf-swing-camera/id6816972456?l=nb",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Film golfsvingen fra én vinkel, eller to samtidig, med iPhonene og iPadene du allerede har. Hver sving vises automatisk i sakte film, side om side og synket på balltreffet, og analysen på enheten peker ut feilen det er verdt å jobbe med.",
+        "image": "https://multiswinggolf.com/og.png",
+        "featureList": [
+          "Automatisk gjenkjenning av svingen fra lyd og bevegelse",
+          "To kameravinkler tatt opp samtidig og vist synket",
+          "Svinganalyse på enheten, uten konto og opplasting",
+          "Fungerer med én, to eller tre enheter"
+        ]
+      }
+      </script>
+
+      <!-- Rich-result markup for the questions above. Generated from the same
+           copy, so the two cannot drift apart. -->
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Kan jeg filme golfsvingen min uten at noen holder telefonen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Sett telefonen på et stativ omtrent 3 m unna, i hoftehøyde, og begynn å slå. MultiSwing lytter etter treffet og følger svingen din, så ingen trenger å holde telefonen eller trykke på opptak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvordan filmer jeg golfsvingen fra to vinkler samtidig?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sett én enhet rett bak svingen, på linje med føttene og rettet mot målet (down the line), og én foran deg, rett mot brystet (face on). De kobler seg direkte til hverandre og synkroniserer klippene på balltreffet, så reprisen viser begge vinklene i samme øyeblikk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trenger jeg to telefoner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nei. Én enhet tar opp og viser reprisen alene, fra den vinkelen du vil. Med to får du enten en egen repriseskjerm eller en vinkel til. Med tre får du begge vinklene og en skjerm å se dem på."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva koster MultiSwing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appen er gratis å laste ned. Gratisversjonen har alle funksjonene, med én eller to vinkler, automatisk reprise og svinganalyse. Du får 30 svinger til å starte med og deretter 10 i uken, de siste 7 dagene i biblioteket og et lite vannmerke på videoer du deler. MultiSwing Pro fjerner alle tre begrensningene, med betaling per måned eller år. Prisen ser du i App Store. Du kan si opp når som helst i innstillingene for Apple-kontoen din."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bakfra eller forfra – hva bør jeg filme?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Det kommer an på hva du jobber med. Sway, ryggvinkel og håndposisjon på toppen ses forfra (face on). Early extension og hendenes bane i nedsvingen ses bakfra (down the line). Film begge, så får du alle sjekkene."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trenger den Wi-Fi, mobildekning eller konto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nei, ingen av dem. Enhetene finner hverandre direkte over Wi-Fi og Bluetooth, uten nettverk, og analysen kjører på enheten. Ingenting lastes opp, og du trenger ikke å logge inn. Unntaket er når du kjøper eller gjenoppretter MultiSwing Pro. Det går gjennom App Store med Apple-kontoen din og krever nett akkurat da."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvor mange bilder i sekundet trenger jeg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "120 bilder i sekundet er nok til å se posisjonene tydelig. 240, på enheter som støtter det, er skarpt selv i en tidel av farten. Du velger 60, 120 eller 240 i innstillingene."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blir biblioteket fullt av prøvesvinger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nei. En sving lagres bare når kameraet og mikrofonen er enige: bevegelsen og lyden av treffet sammen. Prøvesvinger, waggles og spilleren i nabobåsen blir ignorert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hva må til for at appen skal se meg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hele kroppen og hele svingen må være i bildet. Banneret blir grønt når appen ser deg. Godt lys og en bakgrunn uten folk som går forbi, gjør gjenkjenningen sikrere."
+      }
+    }
+  ]
+}
+      </script>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <div class="closing">
+        <p class="eyebrow">Ute nå</p>
+        <h2>Gratis på App Store.</h2>
+        <p>For iPhone og iPad. De første 30 svingene er gratis, deretter ti i uken, med alle funksjoner. MultiSwing Pro fjerner grensen.</p>
+        <a class="store-badge" href="https://apps.apple.com/no/app/multiswing-golf-swing-camera/id6816972456?l=nb">
+            <img src="app-store-badge.svg" alt="Last ned fra App Store" width="144" height="48">
+          </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell foot-in">
+    <span>MultiSwing – film golfsvingen, fra én vinkel eller to</span>
+    <span class="mono" style="font-family:var(--mono);font-size:12px;">
+      <a href="mailto:support@multiswinggolf.com" style="color:inherit;">support@multiswinggolf.com</a>
+    </span>
+    <span class="mono" style="font-family:var(--mono);font-size:12px;">
+      <a href="../privacy.html" hreflang="en" style="color:inherit;">Personvern (engelsk)</a>
+    </span>
+    
+  </div>
+</footer>
+
+<script>
+/* The hero replay loops by itself; for anyone who has asked their system
+   for less motion it stays on its first frame, with controls to play it. */
+(function () {
+  var video = document.getElementById("heroReplay");
+  if (!video || !window.matchMedia) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    video.currentTime = 0;
+    video.controls = true;
+  }
+})();
+</script>
+
+</body>
+</html>

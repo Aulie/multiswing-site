@@ -23,6 +23,9 @@
 <link rel="apple-touch-icon" href="icon.png">
 
 <link rel="canonical" href="https://multiswinggolf.com/">
+<link rel="alternate" hreflang="en" href="https://multiswinggolf.com/">
+<link rel="alternate" hreflang="nb" href="https://multiswinggolf.com/no/">
+<link rel="alternate" hreflang="x-default" href="https://multiswinggolf.com/">
 <meta property="og:url" content="https://multiswinggolf.com/">
 
 <!-- og.png is generated, not designed — the logo, the name and one line of
@@ -150,6 +153,16 @@
   .topbar nav a { color: inherit; text-decoration: none; }
   .topbar nav a:hover { color: var(--chalk); }
   @media (max-width: 720px) { .topbar nav { display: none; } }
+  .topbar .lang {
+    color: var(--chalk);
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .topbar .lang:hover { border-color: var(--neon); }
 
   /* ---------- hero ---------- */
   .hero { padding-block: 72px 56px; }
@@ -687,6 +700,7 @@
       <a href="#specs">Specs</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <a class="lang" href="no/" hreflang="nb" lang="nb">Norsk</a>
   </div>
 </header>
 
