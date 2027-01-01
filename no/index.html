@@ -264,14 +264,9 @@
     border-radius: 10px;
     overflow: hidden;
     background: #000;
-    aspect-ratio: 1088 / 960;
+    aspect-ratio: 1088 / 1200;
   }
   .hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* Each angle's name over its half; the right half starts after the 8 px
-     divider, at 548 of 1088 px. */
-  .hero-video .tag { position: absolute; top: 8px; }
-  .hero-video .tag.left { left: 8px; }
-  .hero-video .tag.right { left: calc(50.37% + 8px); }
   .radar-legend {
     list-style: none;
     margin: 0 0 16px;
@@ -761,12 +756,10 @@
         </div>
         <div class="hero-video">
           <video id="heroReplay" autoplay muted loop playsinline preload="auto"
-                 poster="../hero-replay.jpg" width="1088" height="960"
-                 aria-label="En ekte golfsving filmet bakfra og forfra samtidig, vist side om side og synket på balltreffet, ned til en femdel av farten gjennom slaget.">
-            <source src="../hero-replay.mp4" type="video/mp4">
+                 poster="../hero-replay-no.jpg" width="1088" height="1200"
+                 aria-label="En ekte golfsving filmet bakfra og forfra samtidig. MultiSwing åpner reprisen av seg selv, viser begge vinklene side om side i en fjerdedel av farten, stopper i balltreffet og viser svinganalysen, med early extension trukket fram.">
+            <source src="../hero-replay-no.mp4" type="video/mp4">
           </video>
-          <span class="tag left" aria-hidden="true">Down The Line</span>
-          <span class="tag right" aria-hidden="true">Face On</span>
         </div>
         <ul class="radar-legend">
           <li><span class="tag">DTL</span>Tar opp bakfra</li>
@@ -775,7 +768,7 @@
         </ul>
         <div class="radar-foot">
           <span><i class="sync-dot"></i>Synket på balltreff</span>
-          <span>0,2× i balltreffet · 120 fps</span>
+          <span>Reprise i ¼ fart · 120 fps</span>
         </div>
       </div>
     </div>
@@ -1191,14 +1184,14 @@
 
 <script>
 /* The hero replay loops by itself; for anyone who has asked their system
-   for less motion it stays on its first frame, with controls to play it. */
+   for less motion it shows its still picture, with controls to play it. */
 (function () {
   var video = document.getElementById("heroReplay");
   if (!video || !window.matchMedia) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     video.removeAttribute("autoplay");
     video.pause();
-    video.currentTime = 0;
+    video.load();   // back to the poster; the first frame is a fade from black
     video.controls = true;
   }
 })();
